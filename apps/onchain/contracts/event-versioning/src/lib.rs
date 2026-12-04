@@ -337,10 +337,18 @@ mod tests {
         // `EVENT_VERSION = 0`.  Use const assertions so clippy doesn't flag
         // them as always-true runtime checks.
         const _: () = assert!(MockEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
-        const _: () = assert!(AnotherEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
-        const _: () =
-            assert!(WidgetCreatedEventV1::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
-        const _: () = assert!(WidgetCreatedEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
+        const _: () = assert!(
+            AnotherEvent::EVENT_VERSION > 0,
+            "EVENT_VERSION must be >= 1"
+        );
+        const _: () = assert!(
+            WidgetCreatedEventV1::EVENT_VERSION > 0,
+            "EVENT_VERSION must be >= 1"
+        );
+        const _: () = assert!(
+            WidgetCreatedEvent::EVENT_VERSION > 0,
+            "EVENT_VERSION must be >= 1"
+        );
     }
 
     #[test]
