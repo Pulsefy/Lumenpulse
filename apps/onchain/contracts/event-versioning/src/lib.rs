@@ -179,13 +179,14 @@ mod tests {
     #[test]
     fn bumped_event_version_is_strictly_greater_than_original() {
         // The V1 shape stays at version 1; the new shape starts at version 2.
+        // Use const assertions so the compiler verifies the relationship at
+        // compile time and clippy doesn't flag them as always-true runtime checks.
+        const _: () = assert!(
+            WidgetCreatedEvent::EVENT_VERSION > WidgetCreatedEventV1::EVENT_VERSION,
+            "each schema generation must carry a strictly higher EVENT_VERSION than its predecessor"
+        );
         assert_eq!(WidgetCreatedEventV1::EVENT_VERSION, 1);
         assert_eq!(WidgetCreatedEvent::EVENT_VERSION, 2);
-        assert!(
-            WidgetCreatedEvent::EVENT_VERSION > WidgetCreatedEventV1::EVENT_VERSION,
-            "each schema generation must carry a strictly higher EVENT_VERSION \
-             than its predecessor"
-        );
     }
 
     #[test]
@@ -333,14 +334,13 @@ mod tests {
     #[test]
     fn event_version_is_nonzero() {
         // Guard against a future macro change that accidentally sets
-        // `EVENT_VERSION = 0`.
-        assert!(
-            MockEvent::EVENT_VERSION > 0,
-            "EVENT_VERSION must be ≥ 1; version 0 is not a valid schema version"
-        );
-        assert!(AnotherEvent::EVENT_VERSION > 0);
-        assert!(WidgetCreatedEventV1::EVENT_VERSION > 0);
-        assert!(WidgetCreatedEvent::EVENT_VERSION > 0);
+        // `EVENT_VERSION = 0`.  Use const assertions so clippy doesn't flag
+        // them as always-true runtime checks.
+        const _: () = assert!(MockEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
+        const _: () = assert!(AnotherEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
+        const _: () =
+            assert!(WidgetCreatedEventV1::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
+        const _: () = assert!(WidgetCreatedEvent::EVENT_VERSION > 0, "EVENT_VERSION must be >= 1");
     }
 
     #[test]
